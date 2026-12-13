@@ -1,0 +1,35 @@
+# Kettenstärke exakt (Aufzählung über 2^Qubits ≤ 22): Familien Max-Cut G(n; 0,5), Zufalls-QUBO und ±1-Spinglas (Dichte 0,5 und 1,0), n = 6, 7, 8, je 40 Instanzen; Mess-Seed 100000
+ZELLE maxcut d=0.5 n=6: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 1.00
+ZELLE maxcut d=0.5 n=7: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 2.00
+ZELLE maxcut d=0.5 n=8: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 2.00
+ZELLE qubo d=0.5 n=6: 39 Instanzen mit Kettenkante; r* Median 0.24, Maximum 1.21
+ZELLE qubo d=0.5 n=7: 40 Instanzen mit Kettenkante; r* Median 0.25, Maximum 1.43
+ZELLE qubo d=0.5 n=8: 40 Instanzen mit Kettenkante; r* Median 0.37, Maximum 1.64
+ZELLE qubo d=1.0 n=6: 40 Instanzen mit Kettenkante; r* Median 0.35, Maximum 1.23
+ZELLE qubo d=1.0 n=7: 40 Instanzen mit Kettenkante; r* Median 0.58, Maximum 1.80
+ZELLE qubo d=1.0 n=8: 40 Instanzen mit Kettenkante; r* Median 0.66, Maximum 2.13
+ZELLE pm d=0.5 n=6: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 2.00
+ZELLE pm d=0.5 n=7: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 2.00
+ZELLE pm d=0.5 n=8: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 3.00
+ZELLE pm d=1.0 n=6: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 2.00
+ZELLE pm d=1.0 n=7: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 3.00
+ZELLE pm d=1.0 n=8: 40 Instanzen mit Kettenkante; r* Median 1.00, Maximum 3.00
+CLIQUE Max-Cut K4: Qubits 6, Kettenkanten 2, längste Kette 2, r* = 1.000, r_dek = 1.01, Ocean 2.45
+CLIQUE Max-Cut K5: Qubits 12, Kettenkanten 7, längste Kette 3, r* = 1.333, r_dek = 1.34, Ocean 2.83
+CLIQUE Max-Cut K6: Qubits 16, Kettenkanten 10, längste Kette 3, r* = 2.000, r_dek = 2.01, Ocean 3.16
+CLIQUE Max-Cut K7: Qubits 19, Kettenkanten 12, längste Kette 3, r* = 3.000, r_dek = 2.01, Ocean 3.46
+CLIQUE Max-Cut K8: Qubits 22, Kettenkanten 14, längste Kette 3, r* = 3.000, r_dek = 3.01, Ocean 3.74
+# Dünne Erweiterung n = 9 bis 12 (Dichte 0,25; nur Instanzen mit beschnittener Einbettung ≤ 22 Qubits: AUSWAHL)
+maxcut d=0.25 n=9: 10 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+maxcut d=0.25 n=10: 5 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+maxcut d=0.25 n=11: 1 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+maxcut d=0.25 n=12: 1 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+qubo d=0.25 n=9: 10 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+qubo d=0.25 n=10: 8 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+qubo d=0.25 n=11: 4 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+qubo d=0.25 n=12: 1 von 10 Instanzen passen mit <= 22 Qubits (Auswahl!)
+Familie maxcut: Median r* 1.000 über 120 Instanzen mit Kettenkante; Fenster [0.750, 1.250]
+Familie qubo: Median r* 0.405 über 239 Instanzen mit Kettenkante; Fenster [0.155, 0.655]
+Familie pm: Median r* 1.000 über 240 Instanzen mit Kettenkante; Fenster [0.750, 1.250]
+fertig 202 s
+GESAMT: 1223 Prüfungen, 0 Fehler

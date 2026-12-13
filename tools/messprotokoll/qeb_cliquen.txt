@@ -1,0 +1,29 @@
+# Cliquen K_n: eigene Heuristik (Runden 120) gegen die beschnittene Dreieckskonstruktion; je n mehrere Zufalls-Seeds s (Mess-Seed 100000 + s), Neustarts je Aufruf
+K8 auf C2 s=0: Erfolge 17/20, beste Qubits 22 (längste Kette 3), Median 23; Konstruktion 22; Schranke 16; Zeit 2 s
+K8 auf C2 s=1: Erfolge 15/20, beste Qubits 22 (längste Kette 3), Median 23; Konstruktion 22; Schranke 16; Zeit 3 s
+K8 auf C2 s=2: Erfolge 16/20, beste Qubits 22 (längste Kette 3), Median 24.0; Konstruktion 22; Schranke 16; Zeit 2 s
+K8 auf C2 s=3: Erfolge 20/20, beste Qubits 22 (längste Kette 3), Median 23.0; Konstruktion 22; Schranke 16; Zeit 2 s
+K8 auf C2 s=4: Erfolge 18/20, beste Qubits 22 (längste Kette 3), Median 22.5; Konstruktion 22; Schranke 16; Zeit 2 s
+K9 auf C2 s=0: Erfolge 12/20, beste Qubits 26 (längste Kette 4), Median 28.0; Konstruktion keine; Schranke 18; Zeit 4 s
+K9 auf C2 s=1: Erfolge 13/20, beste Qubits 26 (längste Kette 4), Median 29; Konstruktion keine; Schranke 18; Zeit 4 s
+K9 auf C2 s=2: Erfolge 17/20, beste Qubits 26 (längste Kette 4), Median 28; Konstruktion keine; Schranke 18; Zeit 2 s
+K9 auf C2 s=3: Erfolge 13/20, beste Qubits 26 (längste Kette 4), Median 28; Konstruktion keine; Schranke 18; Zeit 4 s
+K9 auf C2 s=4: Erfolge 16/20, beste Qubits 26 (längste Kette 4), Median 28.0; Konstruktion keine; Schranke 18; Zeit 3 s
+K12 auf C3 s=0: Erfolge 8/20, beste Qubits 49 (längste Kette 5), Median 51.0; Konstruktion 46; Schranke 36; Zeit 12 s
+K12 auf C3 s=1: Erfolge 8/20, beste Qubits 51 (längste Kette 5), Median 55.5; Konstruktion 46; Schranke 36; Zeit 11 s
+K12 auf C3 s=2: Erfolge 8/20, beste Qubits 47 (längste Kette 6), Median 57.5; Konstruktion 46; Schranke 36; Zeit 11 s
+K12 auf C3 s=3: Erfolge 8/20, beste Qubits 54 (längste Kette 6), Median 57.0; Konstruktion 46; Schranke 36; Zeit 12 s
+K12 auf C3 s=4: Erfolge 8/20, beste Qubits 49 (längste Kette 6), Median 51.0; Konstruktion 46; Schranke 36; Zeit 12 s
+K13 auf C3 s=0: Erfolge 0/20, beste Qubits None (längste Kette None), Median None; Konstruktion keine; Schranke 39; Zeit 17 s
+K13 auf C3 s=1: Erfolge 3/20, beste Qubits 57 (längste Kette 6), Median 60; Konstruktion keine; Schranke 39; Zeit 18 s
+K13 auf C3 s=2: Erfolge 2/20, beste Qubits 56 (längste Kette 7), Median 58.0; Konstruktion keine; Schranke 39; Zeit 17 s
+K16 auf C4 s=0: Erfolge 1/20, beste Qubits 114 (längste Kette 12), Median 114; Konstruktion 78; Schranke 64; Zeit 34 s
+K16 auf C4 s=1: Erfolge 1/20, beste Qubits 102 (längste Kette 11), Median 102; Konstruktion 78; Schranke 64; Zeit 32 s
+K16 auf C4 s=2: Erfolge 5/20, beste Qubits 90 (längste Kette 9), Median 98; Konstruktion 78; Schranke 64; Zeit 26 s
+K16 auf C4 s=3: Erfolge 1/20, beste Qubits 97 (längste Kette 9), Median 97; Konstruktion 78; Schranke 64; Zeit 31 s
+K16 auf C4 s=4: Erfolge 4/20, beste Qubits 99 (längste Kette 9), Median 109.0; Konstruktion 78; Schranke 64; Zeit 30 s
+K20 auf C5 s=0: Erfolge 0/10, beste Qubits None (längste Kette None), Median None; Konstruktion 118; Schranke 100; Zeit 30 s
+K20 auf C5 s=1: Erfolge 0/10, beste Qubits None (längste Kette None), Median None; Konstruktion 118; Schranke 100; Zeit 30 s
+K20 auf C5 s=2: Erfolge 1/10, beste Qubits 154 (längste Kette 16), Median 154; Konstruktion 118; Schranke 100; Zeit 27 s
+fertig 377 s
+GESAMT: 29 Prüfungen, 0 Fehler

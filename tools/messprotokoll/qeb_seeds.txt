@@ -1,0 +1,20 @@
+# Voreinstellungen der Falle: je 30 Zufalls-Seeds s = 0..29 (Mess-Seed 100000 + s), 10 Neustarts, Runden 120; Klassen gegen die beschnittene Dreieckskonstruktion
+clique n=8 Graph 0 (28 Kanten) auf C2: Konstruktion 22; Schranke 16; Klassen {'gleich': 30}; Zufalls-Seed 0: gleich (22 Qubits, längste Kette 3, Erfolge 8/10), 30 von 30 gleich: stabil; beste Qubits 22/22.0/22; Zeit je Aufruf Median 1.01 s, Maximum 1.87 s
+clique n=9 Graph 0 (36 Kanten) auf C2: Konstruktion None; Schranke 18; Klassen {'gefunden': 30}; Zufalls-Seed 0: gefunden (26 Qubits, längste Kette 4, Erfolge 5/10), 30 von 30 gleich: stabil; beste Qubits 26/26.0/28; Zeit je Aufruf Median 2.28 s, Maximum 3.63 s
+clique n=10 Graph 0 (45 Kanten) auf C3: Konstruktion 38; Schranke 20; Klassen {'gleich': 1, 'größer': 1, 'kleiner': 28}; Zufalls-Seed 0: kleiner (35 Qubits, längste Kette 5, Erfolge 9/10), 28 von 30 gleich: stabil; beste Qubits 34/37.0/39; Zeit je Aufruf Median 1.96 s, Maximum 3.51 s
+g50 n=8 Graph 0 (17 Kanten) auf C2: Konstruktion 19; Schranke 9; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (18 Qubits, längste Kette 4, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 13/15.5/18; Zeit je Aufruf Median 0.12 s, Maximum 0.19 s
+g50 n=8 Graph 1 (12 Kanten) auf C2: Konstruktion 17; Schranke 8; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (12 Qubits, längste Kette 3, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 11/12.0/13; Zeit je Aufruf Median 0.03 s, Maximum 0.05 s
+g50 n=8 Graph 2 (17 Kanten) auf C2: Konstruktion 20; Schranke 10; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (15 Qubits, längste Kette 4, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 14/14.0/17; Zeit je Aufruf Median 0.15 s, Maximum 0.27 s
+g25 n=10 Graph 0 (5 Kanten) auf C3: Konstruktion 15; Schranke 10; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (10 Qubits, längste Kette 1, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 10/10.0/11; Zeit je Aufruf Median 0.01 s, Maximum 0.02 s
+g25 n=10 Graph 1 (11 Kanten) auf C3: Konstruktion 26; Schranke 10; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (15 Qubits, längste Kette 5, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 11/14.0/16; Zeit je Aufruf Median 0.03 s, Maximum 0.07 s
+g25 n=10 Graph 2 (19 Kanten) auf C3: Konstruktion 26; Schranke 11; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (19 Qubits, längste Kette 5, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 15/18.0/21; Zeit je Aufruf Median 0.12 s, Maximum 0.19 s
+g50 n=10 Graph 0 (14 Kanten) auf C3: Konstruktion 26; Schranke 10; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (16 Qubits, längste Kette 4, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 14/15.5/17; Zeit je Aufruf Median 0.03 s, Maximum 0.05 s
+g50 n=10 Graph 1 (21 Kanten) auf C3: Konstruktion 30; Schranke 11; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (20 Qubits, längste Kette 5, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 18/21.0/25; Zeit je Aufruf Median 0.14 s, Maximum 0.44 s
+g50 n=10 Graph 2 (25 Kanten) auf C3: Konstruktion 31; Schranke 11; Klassen {'kleiner': 30}; Zufalls-Seed 0: kleiner (25 Qubits, längste Kette 4, Erfolge 10/10), 30 von 30 gleich: stabil; beste Qubits 21/24.0/26; Zeit je Aufruf Median 0.47 s, Maximum 1.00 s
+# Zeitprobe n = 12 (5 Zufalls-Seeds, 10 Neustarts)
+clique n=12: Zeit je Aufruf Median 5.74 s, Maximum 6.06 s; Erfolge [3, 2, 2, 4, 4]
+g50 n=12: Zeit je Aufruf Median 0.68 s, Maximum 1.20 s; Erfolge [10, 9, 7, 10, 9]
+REGEL R3: Maximum der Zeit je Aufruf nach n: n=8: 1.87 s, n=9: 3.63 s, n=10: 3.51 s, n=12: 6.06 s
+ENTSCHEIDUNG R3: Live-Grenze n <= 10 (Maximum <= 5 s auf diesem Rechner)
+fertig 233 s
+GESAMT: 372 Prüfungen, 0 Fehler

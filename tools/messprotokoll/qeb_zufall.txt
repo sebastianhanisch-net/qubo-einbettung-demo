@@ -1,0 +1,45 @@
+# Zufallsgraphen G(n, p): n = 8, 12, 16, 20; p = 0,25 und 0,5; je 4 Graphen, 10 Neustarts, Zufalls-Seed 0 (Mess-Seed 100000); Ziel C_⌈n/4⌉; Konstruktion = beschnittene K_4M-Dreieckskonstruktion
+n=8 g25 Graph 0 (5 Kanten): Erfolge 10/10, beste 8 (längste 1); Konstruktion 8 (längste 1); Schranke 8; Zeit 0 s
+n=8 g25 Graph 1 (6 Kanten): Erfolge 10/10, beste 8 (längste 1); Konstruktion 10 (längste 3); Schranke 8; Zeit 0 s
+n=8 g25 Graph 2 (9 Kanten): Erfolge 10/10, beste 8 (längste 1); Konstruktion 15 (längste 3); Schranke 8; Zeit 0 s
+n=8 g25 Graph 3 (4 Kanten): Erfolge 10/10, beste 8 (längste 1); Konstruktion 9 (längste 2); Schranke 8; Zeit 0 s
+ZELLE n=8 g25: kleiner in 3, gleich in 1, größer in 0, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.84
+n=8 g50 Graph 0 (17 Kanten): Erfolge 10/10, beste 18 (längste 4); Konstruktion 19 (längste 3); Schranke 9; Zeit 0 s
+n=8 g50 Graph 1 (12 Kanten): Erfolge 10/10, beste 12 (längste 3); Konstruktion 17 (längste 3); Schranke 8; Zeit 0 s
+n=8 g50 Graph 2 (17 Kanten): Erfolge 10/10, beste 15 (längste 4); Konstruktion 20 (längste 3); Schranke 10; Zeit 0 s
+n=8 g50 Graph 3 (10 Kanten): Erfolge 10/10, beste 10 (längste 2); Konstruktion 15 (längste 3); Schranke 8; Zeit 0 s
+ZELLE n=8 g50: kleiner in 4, gleich in 0, größer in 0, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.73
+n=12 g25 Graph 0 (20 Kanten): Erfolge 10/10, beste 20 (längste 5); Konstruktion 36 (längste 4); Schranke 13; Zeit 0 s
+n=12 g25 Graph 1 (13 Kanten): Erfolge 10/10, beste 15 (längste 2); Konstruktion 32 (längste 4); Schranke 12; Zeit 0 s
+n=12 g25 Graph 2 (17 Kanten): Erfolge 10/10, beste 18 (längste 3); Konstruktion 35 (längste 4); Schranke 12; Zeit 0 s
+n=12 g25 Graph 3 (14 Kanten): Erfolge 10/10, beste 18 (längste 4); Konstruktion 28 (längste 4); Schranke 12; Zeit 0 s
+ZELLE n=12 g25: kleiner in 4, gleich in 0, größer in 0, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.53
+n=12 g50 Graph 0 (29 Kanten): Erfolge 10/10, beste 31 (längste 5); Konstruktion 40 (längste 4); Schranke 13; Zeit 0 s
+n=12 g50 Graph 1 (30 Kanten): Erfolge 9/10, beste 29 (längste 4); Konstruktion 36 (längste 4); Schranke 14; Zeit 1 s
+n=12 g50 Graph 2 (38 Kanten): Erfolge 10/10, beste 37 (längste 4); Konstruktion 42 (längste 4); Schranke 18; Zeit 1 s
+n=12 g50 Graph 3 (31 Kanten): Erfolge 9/10, beste 28 (längste 4); Konstruktion 42 (längste 4); Schranke 15; Zeit 1 s
+ZELLE n=12 g50: kleiner in 4, gleich in 0, größer in 0, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.79
+n=16 g25 Graph 0 (25 Kanten): Erfolge 10/10, beste 31 (längste 5); Konstruktion 47 (längste 5); Schranke 16; Zeit 0 s
+n=16 g25 Graph 1 (28 Kanten): Erfolge 9/10, beste 38 (längste 5); Konstruktion 56 (längste 5); Schranke 17; Zeit 1 s
+n=16 g25 Graph 2 (30 Kanten): Erfolge 10/10, beste 37 (längste 7); Konstruktion 56 (längste 5); Schranke 17; Zeit 0 s
+n=16 g25 Graph 3 (30 Kanten): Erfolge 10/10, beste 35 (längste 7); Konstruktion 54 (längste 5); Schranke 16; Zeit 0 s
+ZELLE n=16 g25: kleiner in 4, gleich in 0, größer in 0, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.66
+n=16 g50 Graph 0 (60 Kanten): Erfolge 3/10, beste 72 (längste 8); Konstruktion 70 (längste 5); Schranke 28; Zeit 5 s
+n=16 g50 Graph 1 (63 Kanten): Erfolge 7/10, beste 69 (längste 7); Konstruktion 72 (längste 5); Schranke 32; Zeit 3 s
+n=16 g50 Graph 2 (59 Kanten): Erfolge 3/10, beste 67 (längste 8); Konstruktion 74 (längste 5); Schranke 26; Zeit 6 s
+n=16 g50 Graph 3 (56 Kanten): Erfolge 8/10, beste 55 (längste 7); Konstruktion 75 (längste 5); Schranke 26; Zeit 3 s
+ZELLE n=16 g50: kleiner in 3, gleich in 0, größer in 1, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.93
+n=20 g25 Graph 0 (53 Kanten): Erfolge 4/10, beste 72 (längste 9); Konstruktion 97 (längste 6); Schranke 25; Zeit 6 s
+n=20 g25 Graph 1 (48 Kanten): Erfolge 7/10, beste 63 (längste 6); Konstruktion 93 (längste 6); Schranke 24; Zeit 4 s
+n=20 g25 Graph 2 (48 Kanten): Erfolge 8/10, beste 67 (längste 10); Konstruktion 88 (längste 6); Schranke 23; Zeit 2 s
+n=20 g25 Graph 3 (43 Kanten): Erfolge 7/10, beste 57 (längste 5); Konstruktion 86 (längste 6); Schranke 22; Zeit 2 s
+ZELLE n=20 g25: kleiner in 4, gleich in 0, größer in 0, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.71
+n=20 g50 Graph 0 (107 Kanten): Erfolge 3/10, beste 121 (längste 11); Konstruktion 116 (längste 6); Schranke 50; Zeit 13 s
+n=20 g50 Graph 1 (97 Kanten): Erfolge 4/10, beste 103 (längste 10); Konstruktion 111 (längste 6); Schranke 47; Zeit 12 s
+n=20 g50 Graph 2 (82 Kanten): Erfolge 3/10, beste 111 (längste 10); Konstruktion 110 (längste 6); Schranke 38; Zeit 9 s
+n=20 g50 Graph 3 (87 Kanten): Erfolge 2/10, beste 106 (längste 9); Konstruktion 111 (längste 6); Schranke 41; Zeit 10 s
+ZELLE n=20 g50: kleiner in 2, gleich in 0, größer in 2, ohne Erfolg in 0 von 4 Graphen; Median Verhältnis (Zähler Heuristik, Nenner Konstruktion) 0.98
+ALLE ZELLEN: kleiner in 28, gleich in 1, größer in 3, ohne Erfolg in 0 von 32 Graphen
+längste Kette im besten Lauf: Heuristik [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; Konstruktion [1, 2, 3, 4, 5, 6]
+fertig 79 s
+GESAMT: 64 Prüfungen, 0 Fehler
