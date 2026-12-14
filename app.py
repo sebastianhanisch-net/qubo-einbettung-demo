@@ -86,6 +86,17 @@ Weiter unten: die Reiter der drei Experimente und der **Quellenlage**, dann **�
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kettenstaerke-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine Spezialmaschine für solche Aufgaben ist fest verdrahtet: Jedes Qubit ist nur mit wenigen anderen verbunden. Damit eine Aufgabe passt, in der viele Variablen miteinander zusammenhängen, spielen mehrere Qubits gemeinsam eine Variable. Diese Gruppe heißt **Kette** (englisch Chain), das Zuordnen **Minor Embedding**. Je mehr Verbindungen eine Variable hat, desto länger wird ihre Kette und desto mehr Qubits werden belegt. Die Kette muss zusammenhalten; dafür sorgt die **Kettenstärke** (englisch Chain Strength), eine Strafe für jede Uneinigkeit in der Kette. Ist sie zu klein, bricht die Kette schon im besten Zustand; ist sie sehr groß, übertönt sie die eigentliche Aufgabe. Die Demo rechnet klassisch, baut den Hardwareplan nach und berechnet die Schwelle für kleine Aufgaben exakt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/kettenstaerke-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("💬 In einfachen Worten", expanded=False):
     st.markdown(
         """
@@ -401,6 +412,29 @@ st.markdown(
 
 st.markdown("---")
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kettenstaerke-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Aufgabe als Ising-Modell mit Kopplungen $J_{ij}$ und ein Hardwaregraph (Chimera); jeder logische Knoten bekommt eine Kette aus Qubits. Gesucht ist, wie viele Qubits die Ketten brauchen und ab welcher Kettenstärke $r$ alle Grundzustände unversehrt sind.
+
+| Symbol | Bedeutung |
+|---|---|
+| $M$, $L$ | Chimera-Graph aus $M \times M$ Zellen mit je $L$ waagerechten und $L$ senkrechten Qubits |
+| $\lvert V\rvert$, $\lvert E\rvert$ | Zahl der Qubits und der Koppler des Hardwaregraphen |
+| $C_v$ | Kette des logischen Knotens $v$: zusammenhängende Qubit-Menge |
+| $d_v$, $\Delta$ | Grad des Knotens $v$ in der Aufgabe, höchster Grad des Hardwaregraphen |
+| $q_v$ | Zahl der Qubits der Kette von $v$ (untere Schranke) |
+| $X(s)$ | Energie der auf die Ketten verteilten Aufgabe im Zustand $s$ |
+| $P(s)$ | Summe $s_a s_b$ über die Kettenkoppler (am größten, wenn alle Ketten unversehrt sind) |
+| $e$ | Zahl der Kettenkoppler |
+| $J_c$, $r$ | Kettenstärke und ihr Verhältnis zum größten Kopplungsbetrag $\max\lvert J_{ij}\rvert$ |
+| $x_1(p)$ | kleinste Aufgabenenergie $X$ unter den Zuständen mit $P = p$ |
+| $r^*$ | Schwelle: darüber sind alle Grundzustände unversehrt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/kettenstaerke-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown("**Hardwaregraph (Chimera).** Qubits $(x, y, u, k)$ mit $x, y \\in \\{0, \\dots, M-1\\}$, $u \\in \\{0, 1\\}$, $k \\in \\{0, \\dots, L-1\\}$. In jeder Zelle ist jedes waagerechte mit jedem senkrechten Qubit gekoppelt; waagerechte Qubits mit gleichem $(y, k)$ in Nachbarzellen $x, x+1$, senkrechte mit gleichem $(x, k)$ in Nachbarzellen $y, y+1$.")
     st.markdown("Anzahl der Qubits:")
     st.markdown(r"$$|V| = 2LM^2$$")
