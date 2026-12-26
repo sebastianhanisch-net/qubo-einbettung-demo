@@ -1,6 +1,6 @@
 """Chimera-Graph C_{M,M,L} aus der Definition, Zählformeln und ein zweiter, unabhängiger Prüfer für Einbettungen.
 
-Definition (Boothby, King, Roy, arXiv:1507.04774, Stufe T, vor Veröffentlichung am Original zu prüfen): Qubit (x, y, u, k), x, y ∈ 0..M−1, u ∈ {0, 1} (0 waagerecht, 1 senkrecht),
+Definition (Boothby, King, Roy, arXiv:1507.04774, Abschnitt 2): Qubit (x, y, u, k), x, y ∈ 0..M−1, u ∈ {0, 1} (0 waagerecht, 1 senkrecht),
 k ∈ 0..L−1. Koppler: in der Zelle jedes (x,y,0,k₁) mit jedem (x,y,1,k₂) (K_{L,L}); (x,y,0,k) ~ (x+1,y,0,k); (x,y,1,k) ~ (x,y+1,1,k).
 Es gibt zwei Fassungen: den Erzeuger `chimera_kanten` (Schleifen, Qubit-Nummer `cidx`) und `chimera_kanten_praedikat` (ein Prädikat über alle Knotenpaare der Koordinaten); die Tests
 vergleichen beide. Alles ist ein selbst gebauter, idealisierter Graph ohne Ausfälle, kein Nachbau eines Geräts.
@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import numpy as np
 
-# Herstellerangabe (kein eigenes Messergebnis): C_16 mit L = 4 hat 2048 Qubits und 6016 Koppler (King u. a., arXiv:1701.04579, 2017, Stufe T). Die Demo rechnet dieselben Zahlen aus der Definition.
-HERSTELLER_C16 = {"qubits": 2048, "koppler": 6016, "quelle": "King u. a. 2017 (arXiv:1701.04579, gelesen: Teile, Stufe T)"}
+# Herstellerangabe (kein eigenes Messergebnis): C_16 mit L = 4 hat 2048 Qubits und 6016 Koppler (King u. a., arXiv:1701.04579, 2017). Die Demo rechnet dieselben Zahlen aus der Definition.
+HERSTELLER_C16 = {"qubits": 2048, "koppler": 6016, "quelle": "King u. a. 2017, arXiv:1701.04579"}
 
 
 def cidx(M: int, L: int, x: int, y: int, u: int, k: int) -> int:

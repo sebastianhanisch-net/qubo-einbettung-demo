@@ -1,8 +1,10 @@
 """Eigene, einfache Heuristik für Minor-Einbettungen auf Zielgraphen (Chimera), nicht abgestimmt und nicht minorminer.
 
-Idee in der Art der Arbeit von Cai, Macready und Roy (2014; nicht gelesen, Stufe G: vor Veröffentlichung am Original prüfen, der Bau folgt nicht deren Pseudocode): jeden logischen Knoten der Reihe nach neu setzen, indem ein Wurzel-Qubit mit
+Vereinfacht, in Anlehnung an Cai, Macready und Roy (arXiv:1406.2741, 2014): jeden logischen Knoten der Reihe nach neu setzen, indem ein Wurzel-Qubit mit
 kleinster Summe gewichteter kürzester Wege (Dijkstra) zu den Ketten seiner schon gesetzten Nachbarn gesucht wird; mehrfach belegte Qubits werden teurer (Faktor 3 je Belegung, dazu
-eine Verlaufsstrafe wie bei PathFinder), in Runden wiederholt, bis keine Überlappung mehr bleibt; danach drei Verbesserungsdurchgänge und Abschneiden unnötiger Blätter.
+eine eigene Verlaufsstrafe), in Runden wiederholt, bis keine Überlappung mehr bleibt; danach drei Verbesserungsdurchgänge und Abschneiden unnötiger Blätter.
+Abweichungen von Cai u. a.: dort wiegt ein Qubit D^(Zahl der Ketten darauf) (D = Durchmesser des Hardwaregraphen), und Pfad-Qubits, die nur auf einem Weg liegen, gehen an die Nachbarkette;
+hier wiegt es (1 + Verlaufsstrafe) · 3^Belegung, und alle Pfad-Qubits gehen an die neue Kette.
 Die Zahl der Runden ist 120, nichts ist abgestimmt: Aussagen über diese Heuristik gelten für genau diese Einstellung. Zufall nur über `SplitMix64` (plattformfest).
 """
 from __future__ import annotations

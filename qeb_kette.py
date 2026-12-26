@@ -220,7 +220,7 @@ def r_dekodier(ph: Phys, kl: Klassen, schritt: float = 0.01) -> float | None:
 
 
 def ocean_default_r(inst: Inst) -> float:
-    """Voreinstellung der Hersteller-Software (Ocean, `uniform_torque_compensation`) nach der Dokumentation, Stufe S, nicht am Original geprüft:
+    """Voreinstellung der Hersteller-Software (Ocean, `uniform_torque_compensation`), nach dem Quelltext von `dwave-system`:
     1,414 · RMS(quadratische Koeffizienten) · √(mittlerer Grad), hier in Einheiten von max|J|. Nan, wenn es keine Kopplung gibt."""
     iu = np.triu_indices(inst.n, 1)
     q = inst.A[iu]

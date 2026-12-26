@@ -123,14 +123,14 @@ def heuristik_balken(schranke, konstruktion, heuristik, titel="") -> go.Figure:
 
 
 def kettenkurve(raster: list[float], intakt: list[float], dekodiert: list[float], r_stern: float, r: float, ocean: float | None) -> go.Figure:
-    """Anteil unversehrter und Anteil optimal dekodierter Grundzustände über r; r* und das gewählte r sind markiert, die Ocean-Voreinstellung (Stufe S), wenn sie im Bereich liegt."""
+    """Anteil unversehrter und Anteil optimal dekodierter Grundzustände über r; r* und das gewählte r sind markiert, die Ocean-Voreinstellung, wenn sie im Bereich liegt."""
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=raster, y=intakt, mode="lines+markers", name="alle Ketten unversehrt (Anteil der Grundzustände)", line=dict(color=C.COLOR_CHOSEN), marker=dict(size=4)))
     fig.add_trace(go.Scatter(x=raster, y=dekodiert, mode="lines+markers", name="zu einem logischen Optimum dekodiert (Anteil der Grundzustände)", line=dict(color=C.COLOR_LINE, dash="dash"), marker=dict(size=4)))
     fig.add_vline(x=r_stern, line=dict(color="#c0504d", width=2), annotation_text=f"r* = {r_stern:.2f}", annotation_position="top left")
     fig.add_vline(x=r, line=dict(color="rgba(128,128,128,0.8)", dash="dot"), annotation_text=f"r = {r:.2f}", annotation_position="top right")
     if ocean is not None and ocean <= raster[-1]:
-        fig.add_vline(x=ocean, line=dict(color="rgba(160,100,0,0.8)", dash="dashdot"), annotation_text="Ocean (S)", annotation_position="bottom right")
+        fig.add_vline(x=ocean, line=dict(color="rgba(160,100,0,0.8)", dash="dashdot"), annotation_text="Ocean", annotation_position="bottom right")
     fig.update_layout(height=340, margin=dict(l=10, r=10, t=30, b=10), xaxis_title="Kettenstärke r (in Einheiten der größten Kopplung)", yaxis_title="Anteil der Grundzustände",
                       legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
     return _achsen(fig, dict(range=[raster[0], raster[-1]]), dict(range=[-0.03, 1.08]))

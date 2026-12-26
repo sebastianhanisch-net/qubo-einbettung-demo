@@ -323,8 +323,8 @@ def test_hersteller_aussagen_in_app_und_voreinstellungen_sind_eingeschraenkt():
 
     app = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "Der größte gebaute Hersteller-Chip" not in app
-    assert "größte gebaute Chimera-Chip (C16, 2000Q-Generation, 2048 Qubits)" in app and "Advantage mit Pegasus-Topologie: 5640 gefertigte Qubits laut Herstellerdokumentation" in app
-    assert "vor Veröffentlichung am Original prüfen" in app.split("Pegasus-Topologie: 5640")[1][:160]
+    assert "größte gebaute Chimera-Chip" not in app
+    assert "Der Chimera-Chip C16 der 2000Q-Generation (2048 Qubits)" in app and "Advantage mit Pegasus-Topologie: 5640 gefertigte Qubits laut D-Wave-Dokumentation" in app
     hilfe = C.PRESETS_H_HILFE["K8 auf C2"]
     assert "scharf" not in hilfe and "füllt C2 gerade aus (22 Qubits, Gradschranke 16)" in hilfe and "ob 22 das Minimum ist, ist nicht belegt" in hilfe
 

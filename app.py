@@ -130,7 +130,7 @@ with st.sidebar:
     st.header("⚙️ Einstellungen")
 
     st.markdown("**1 · Hardwaregraph und Clique**")
-    M = st.slider("Zellen je Seite M", *bounds("hw_M"), key="hw_M", help="Der Chimera-Graph hat M × M Zellen. Der größte gebaute Chimera-Chip (C16, 2000Q-Generation, 2048 Qubits) hat 16 × 16 Zellen; spätere Generationen rechnet die Demo nicht (Advantage mit Pegasus-Topologie: 5640 gefertigte Qubits laut Herstellerdokumentation, Stand Dezember 2026, Stufe S, vor Veröffentlichung am Original prüfen).")
+    M = st.slider("Zellen je Seite M", *bounds("hw_M"), key="hw_M", help="Der Chimera-Graph hat M × M Zellen. Der Chimera-Chip C16 der 2000Q-Generation (2048 Qubits) hat 16 × 16 Zellen; spätere Generationen rechnet die Demo nicht (Advantage mit Pegasus-Topologie: 5640 gefertigte Qubits laut D-Wave-Dokumentation).")
     L = st.radio("Qubits je Zellenseite L", C.L_OPTIONEN, key="hw_L", horizontal=True, help="Eine Zelle ist ein vollständiger zweigeteilter Graph K(L, L). Beim Hersteller ist L = 4.")
     hw_n = st.slider("Aufgabe: vollständiger Graph K_n, n =", *bounds("hw_n"), key="hw_n", help="Alle n Knoten sind paarweise verbunden. Die Konstruktion deckt n ≤ L·M ab.")
     beschnitten = st.toggle("Konstruktion beschneiden", key="hw_beschnitten", help="Qubits entfernen, die keine Aufgabe erfüllen (zwei Qubits je Konstruktion, wenn n = L·M).")
@@ -295,7 +295,7 @@ with tab3:
         f2.metric("Längste Kette", f"{a['laengste']} Qubits")
         f3.metric("Schwelle r*", de(a["r_stern"], 2), delta="exakt, durch Aufzählung geprüft", delta_color="off")
         f4.metric("Dekodierschwelle", "–" if a["r_dek"] is None else de(a["r_dek"], 2), delta="ab hier alle größeren r richtig dekodiert", delta_color="off")
-        f5.metric("Ocean-Voreinstellung (S)", de(a["ocean"], 2), delta="Stufe S, nicht am Original geprüft", delta_color="off")
+        f5.metric("Ocean-Voreinstellung", de(a["ocean"], 2), delta="Formel aus dwave-system", delta_color="off")
         kind, text, _ = EV.verdict_kette_punkt(a, r)
         getattr(st, kind)(text)
         st.plotly_chart(V.kettenkurve(a["gitter"], a["kurve_intakt"], a["kurve_dek"], a["r_stern"], r, a["ocean"]), width="stretch", key="k_kurve")
@@ -327,8 +327,8 @@ with tab3:
     st.markdown(
         f"Gezählt in **Instanzen mit mindestens einer Kettenkante**: {kz['n_instanzen']} Instanzen (Max-Cut, Zufalls-QUBO und ±1-Spinglas, Dichten 0,5 und 1,0, n = 6, 7, 8; {kz['n_ohne_kette']} weitere ohne Kette). "
         f"Bei **{kz['frueh']} von {kz['n_instanzen']}** dekodiert der Mehrheitsentscheid schon unterhalb von r* jeden Grundzustand zu einem logischen Optimum, bei {kz['spaet']} nie erst oberhalb; "
-        f"bei den übrigen {kz['schwelle']} fällt die Dekodierschwelle mit r* zusammen (innerhalb der Gitterweite 0,01 der Dekodierschwelle; die Dekodierschwelle ist das kleinste Gitter-r ab r*, eine Aussage über genauere Abstände ist das nicht). "
-        f"Die Ocean-Voreinstellung (Stufe S) liegt bei {kz['ocean_ok']} von {kz['n_instanzen']} Instanzen bei oder über r*, der kleinste Quotient Voreinstellung ÷ r* ist {de(kz['ocean_min_quot'], 2)}."
+        f"bei den übrigen {kz['schwelle']} fällt die Dekodierschwelle mit r* zusammen (innerhalb der Gitterweite 0,01 der Dekodierschwelle; die Dekodierschwelle ist das kleinste Gitter-r, ab dem alle größeren Gitter-r richtig dekodieren, eine Aussage über genauere Abstände ist das nicht)."
+        f"Die Ocean-Voreinstellung liegt bei {kz['ocean_ok']} von {kz['n_instanzen']} Instanzen bei oder über r*, der kleinste Quotient Voreinstellung ÷ r* ist {de(kz['ocean_min_quot'], 2)}."
     )
     rows = []
     namen = {"maxcut": "Max-Cut G(n; 0,5)", "qubo": "Zufalls-QUBO", "pm": "±1-Spinglas"}
@@ -352,20 +352,19 @@ with tab3:
 with tab4:
     st.markdown("## 📚 Quellenlage: Behauptung ↔ klassisches Gegenstück")
     st.warning(
-        "Hier ist **nichts gemessen** und es wird **kein Vorteil behauptet oder bestritten**. Jede Zeile gibt wieder, was die Autoren unter ihren Bedingungen schreiben. "
-        "Lesestufe: **K** = Abstract oder Kurzfassung gelesen, **S** = nur über Suchtreffer bekannt. **Alle Angaben vor Veröffentlichung am Original prüfen.**"
+        "Hier ist **nichts gemessen** und es wird **kein Vorteil behauptet oder bestritten**. Jede Zeile gibt wieder, was die Autoren unter ihren Bedingungen schreiben; gelesen wurden die frei zugänglichen arXiv-Fassungen."
     )
     st.dataframe(
         pd.DataFrame(
             [
-                {"Jahr, Quelle": "2014, Rønnow u. a., Science 345, 420", "Aussage (Bedingung)": "Kein Nachweis eines Quantenvorteils im gesamten Datensatz zufälliger Spinglas-Instanzen auf dem D-Wave Two (bis 503 Qubits); Teilmengen unentschieden.", "Gegenüber": "simulierte klassische und quantenhafte Annealer", "Einwand": "Chimera-Zufallsinstanzen können zu leicht sein (Katzgraber, Hamze u. a.)", "Stufe": "K"},
-                {"Jahr, Quelle": "2015, Isakov u. a., Comput. Phys. Commun. 192", "Aussage (Bedingung)": "Optimierte Simulated-Annealing-Codes auf Chimera als Antwort auf einen berichteten Geschwindigkeitsvorteil (Faktor 3600 gegen die schnellste klassische Software der Vorarbeit).", "Gegenüber": "klassisches Simulated Annealing", "Einwand": "Zahlen nicht am Original geprüft", "Stufe": "S"},
-                {"Jahr, Quelle": "2017, King u. a. (Hersteller), arXiv:1701.04579", "Aussage (Bedingung)": "Der Annealer erreicht Grundzustände bis zu 2600-mal schneller als die Konkurrenz auf gepflanzten „Cluster“-Instanzen; Zeit = reine Annealing-Zeit.", "Gegenüber": "HFS-Algorithmus, GPU-Simulated-Annealing und -QMC", "Einwand": "Die Autoren selbst: die gepflanzten logischen Probleme sind polynomial lösbar.", "Stufe": "K"},
-                {"Jahr, Quelle": "2017, Mandrà, Katzgraber, Thomas, arXiv:1703.00622", "Aussage (Bedingung)": "Gadget-basierte planare Spinglas-Benchmarks lassen sich exakt und polynomial lösen; die behauptete Überlegenheit des Annealers über Heuristiken hält dort nicht.", "Gegenüber": "exaktes Matching", "Einwand": "gilt für diese Konstruktion", "Stufe": "K"},
-                {"Jahr, Quelle": "2018, Albash, Lidar, Phys. Rev. X 8, 031016", "Aussage (Bedingung)": "Skalierungsvorteil gegenüber Simulated Annealing im getesteten Größenbereich; kein Hinweis auf einen Quantenspeedup, da simuliertes Quanten-Annealing besser skaliert.", "Gegenüber": "Simulated Annealing, Spin-Vektor-MC, simuliertes Quanten-Annealing", "Einwand": "Vorteil nur gegenüber einem klassischen Verfahren", "Stufe": "S"},
-                {"Jahr, Quelle": "2025, Munoz Bauza, Lidar, Phys. Rev. Lett. 134, 160601", "Aussage (Bedingung)": "Skalierungsvorteil in der Näherungsoptimierung (Gütelücke ab 1,0 %) auf zufälligen 2D-Spinglas-Instanzen mit Fehlerunterdrückung.", "Gegenüber": "PT-ICM", "Einwand": "gilt nur unter diesen Bedingungen; unabhängige Bestätigung in den gelesenen Quellen nicht gefunden", "Stufe": "K"},
-                {"Jahr, Quelle": "2025, King u. a. (Hersteller), Science 388, 199", "Aussage (Bedingung)": "Der Annealer erzeugt Proben nahe der Schrödinger-Lösung der Quench-Dynamik von Spinglässern; Tensornetz- und neuronale Verfahren erreichen die Genauigkeit nach Angabe der Autoren nicht in vertretbarer Zeit.", "Gegenüber": "MPS, PEPS, neuronale Quantenzustände", "Einwand": "Das ist eine Simulation von Quantendynamik, keine Grundzustandsoptimierung einer QUBO; Gegenarbeiten (u. a. Mauron/Carleo, Tindall u. a.) entkräften den Kernanspruch nach Aussage eines Mitautors nicht, decken aber Teile ab; Stand umstritten.", "Stufe": "K/S"},
-                {"Jahr, Quelle": "2025, Stopfer, Wagner, arXiv:2509.17876", "Aussage (Bedingung)": "Auf 270 Portfolio-Instanzen (bis 1000 Werte) löste ein gemischt-ganzzahliges Programm jede Instanz beweisbar optimal in Sekunden; die Quantenverfahren liefen nur bis 30 Werte.", "Gegenüber": "gemischt-ganzzahlige Programmierung", "Einwand": "gilt für die varianzminimierende Fassung", "Stufe": "K"},
+                {"Jahr, Quelle": "2014, Rønnow u. a., Science 345, 420 (arXiv:1401.2910)", "Aussage (Bedingung)": "Kein Hinweis auf einen Quantenspeedup über den ganzen Datensatz zufälliger Spinglas-Instanzen auf dem D-Wave Two (bis 503 Qubits); beim Vergleich Instanz für Instanz uneindeutig.", "Gegenüber": "simuliertes klassisches und simuliertes Quanten-Annealing", "Einwand": "Gilt für diesen Benchmark. Laut King u. a. (2017) fehlt solchen Instanzen ein Phasenübergang bei endlicher Temperatur, Tunneln spielt dort vermutlich kaum eine Rolle."},
+                {"Jahr, Quelle": "2015, Isakov u. a., Comput. Phys. Commun. 192, 265 (arXiv:1401.1084)", "Aussage (Bedingung)": "Optimierte Simulated-Annealing-Codes, auch für Chimera-Graphen, als Antwort auf eine Studie, in der der D-Wave-Rechner 3600-mal schneller war als das schnellste der verglichenen klassischen Programme.", "Gegenüber": "klassisches Simulated Annealing", "Einwand": "Die Zahlen der früheren Studie beziehen sich auf kleinere Aufgaben."},
+                {"Jahr, Quelle": "2017, King u. a. (Hersteller), arXiv:1701.04579", "Aussage (Bedingung)": "Der Annealer erreicht Grundzustände bis zu 2600-mal schneller als die verglichenen Programme auf synthetischen Cluster-Instanzen; gezählt ist die reine Annealing-Zeit.", "Gegenüber": "HFS-Algorithmus sowie GPU-Fassungen von Simulated Annealing, Quanten-Monte-Carlo und Spin-Vektor-MC", "Einwand": "Die Autoren selbst: die logischen Probleme dahinter sind planar und ohne Felder, also polynomiell lösbar."},
+                {"Jahr, Quelle": "2017, Mandrà, Katzgraber, Thomas, Quantum Sci. Technol. 2, 038501 (arXiv:1703.00622)", "Aussage (Bedingung)": "Planare logische Spinglas-Benchmarks ohne Felder lassen sich mit minimalem perfektem Matching exakt und polynomiell lösen; dort ist kein Quantenspeedup zu erwarten.", "Gegenüber": "exaktes Matching", "Einwand": "Gilt für planare logische Aufgaben; die Autoren schlagen nichtplanare vor."},
+                {"Jahr, Quelle": "2018, Albash, Lidar, Phys. Rev. X 8, 031016 (arXiv:1705.07452)", "Aussage (Bedingung)": "Auf Instanzen mit gepflanzter Lösung aus frustrierten Schleifen und kleinen Tunnel-Gadgets skaliert der Annealer (D-Wave 2000Q) im getesteten Größenbereich besser als Simulated Annealing; kein Hinweis auf einen Quantenspeedup, da simuliertes Quanten-Annealing besser skaliert.", "Gegenüber": "Simulated Annealing, Spin-Vektor-MC, simuliertes Quanten-Annealing", "Einwand": "Der Vorteil gilt gegenüber Simulated Annealing, nicht gegenüber simuliertem Quanten-Annealing und Spin-Vektor-MC."},
+                {"Jahr, Quelle": "2025, Munoz Bauza, Lidar, Phys. Rev. Lett. 134, 160601 (arXiv:2401.07184)", "Aussage (Bedingung)": "Skalierungsvorteil in der Näherungsoptimierung (Gütelücke mindestens 1,0 %) auf 2D-Spinglas-Instanzen mit hochpräzisen Kopplungen, mit Fehlerunterdrückung (QAC).", "Gegenüber": "PT-ICM (Parallel Tempering mit Cluster-Zügen)", "Einwand": "Nur Näherungsoptimierung; ohne QAC ist der Vorteil kleiner."},
+                {"Jahr, Quelle": "2025, King u. a. (Hersteller), Science 388, 199 (arXiv:2403.00910)", "Aussage (Bedingung)": "Der Annealer erzeugt Proben nahe an Lösungen der Schrödinger-Gleichung (Quench-Dynamik von Spinglässern); mehrere führende Tensornetz- und neuronale Verfahren erreichen die Genauigkeit nach Angabe der Autoren nicht in vertretbarer Zeit.", "Gegenüber": "MPS, PEPS, neuronale Quantenzustände", "Einwand": "Das ist eine Simulation von Quantendynamik, keine Grundzustandsoptimierung einer QUBO."},
+                {"Jahr, Quelle": "2025, Stopfer, Wagner, arXiv:2509.17876", "Aussage (Bedingung)": "Auf 270 Portfolio-Instanzen (bis 1000 Werte) ließ sich jede mit gemischt-ganzzahliger Programmierung in der Größenordnung von Sekunden beweisbar optimal lösen; die Quantenverfahren ließen sich nur bis 30 Werte testen.", "Gegenüber": "gemischt-ganzzahlige Programmierung", "Einwand": "Gilt für die untersuchte, varianzminimierende Fassung."},
             ]
         ),
         hide_index=True,
@@ -375,7 +374,7 @@ with tab4:
         "**Was daraus für diese Demo folgt:** belegt ist die Sprache der Hardware (begrenzte Konnektivität, Ketten, endliche Genauigkeit) und dass jede Vorteilsbehauptung an Instanzklasse, Vergleichsverfahren, "
         "Messgröße und Datum gebunden ist. Für beliebige QUBO-Grundzustände ist in den gelesenen Quellen **kein** allgemeiner, unbestrittener Vorteil belegt. "
         "**Hardwarezahlen sind Herstellerangaben:** C16 mit 2048 Qubits und 6016 Kopplern (King u. a. 2017, 2000Q-Generation; die Demo zählt dieselben Zahlen aus der Definition nach); "
-        "für spätere Generationen nennen die Hersteller höhere Grade (Pegasus 15, Zephyr 20; Herstellerangabe, 2023–2025, Stufe S), die Demo rechnet sie nicht."
+        "für spätere Generationen nennt die D-Wave-Dokumentation höhere Grade (Pegasus 15, Zephyr 20), die Demo rechnet sie nicht."
     )
 
 # ===================================================================================================================================================
@@ -392,7 +391,7 @@ st.markdown(
 | **Weniger Qubits heißt nicht besser.** | Die Heuristik findet bei Zufallsgraphen und K10 oft kürzere Gesamtlängen, bei den Cliquen K12 und K16 immer längere; ihre längsten Ketten sind oft länger (K16: 9 bis 12 gegen 5; bei den 32 Zufallsgraphen in 16 Fällen länger, in 9 gleich, in 7 kürzer). Ob solche Ketten eher brechen, ist **nicht gemessen**. | Reiter 2, Spalte „längste Kette“ |
 | **Die Kettenstärke-Messung gilt für n ≤ 8 und Ketten bis 3 Qubits.** | Für größere Aufgaben ist die Aufzählung über 2^Qubits nicht mehr möglich; die dünne Erweiterung bis n = 12 ist eine Auswahl. | Reiter 3 |
 | **r* = 1 genügt nicht.** | Bei {kz['r1_ueber_1']} von {kz['n_instanzen']} Instanzen liegt r* über 1 und bei {kz['r1_gleich_1']} genau bei 1 (Gleichstand: nicht alle Grundzustände unversehrt); bei Max-Cut-Cliquen K5 bis K8 liegt r* zwischen 1,33 und 3. | Reiter 3, Karte |
-| **Die Ocean-Voreinstellung (Stufe S)** | liegt in dieser Messung bei {kz['ocean_ok']} von {kz['n_instanzen']} Instanzen bei oder über r*; das gilt nur für n ≤ 8 und ist nicht am Original geprüft. | Reiter 3 |
+| **Die Ocean-Voreinstellung** | liegt in dieser Messung bei {kz['ocean_ok']} von {kz['n_instanzen']} Instanzen bei oder über r*; das gilt nur für n ≤ 8 (Formel nach dem Quelltext von dwave-system). | Reiter 3 |
 | **Hardwarezahlen** | sind Herstellerangaben mit Datum; die Demo rechnet nur Chimera nach und nur die Zählung, keine Defekte. | Reiter 1, Reiter 4 |
 """
 )
@@ -405,7 +404,8 @@ st.markdown(
 * **Dekodieren:** Mehrheitsentscheid je Kette, Gleichstand zählt als +1. Andere Dekodierregeln sind nicht gemessen.
 * **Rauschen, Defekte, Temperatur und Annealing-Dynamik** kommen nicht vor; die Demo betrachtet Grundzustände des physischen Ising-Modells, nicht die Ausgabe einer Maschine.
 * **Zufall:** Instanzen und Heuristik laufen mit dem Generator SplitMix64 und festen Zufalls-Seeds; Messreihen ab 100000. Zeiten hängen vom Rechner ab; nur Bänder sind geprüft.
-* **Literatur** steht mit Lesestufe im Reiter 4; vor einer Veröffentlichung am Original prüfen.
+* **Die Heuristik** lehnt sich an die Idee von Cai, Macready und Roy (2014) an, gewichtet aber anders (Faktor 3 je Belegung mit Verlaufsstrafe statt D je Belegung, D = Durchmesser des Hardwaregraphen) und hängt alle Pfad-Qubits an die neue Kette.
+* **Literatur** steht im Reiter 4 und im Abschnitt „Mathematische Formulierung“.
 * **Urheberschaft:** Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; die Prüfung ist automatisiert (Tests mit unabhängigen Referenzen) und durch Stichproben ergänzt.
 """
 )
@@ -449,10 +449,10 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(r"$$r^* = \frac{1}{\max|J|} \max_{p < e} \frac{x_1(e) - x_1(p)}{e - p}$$")
     st.markdown("Oberhalb von $r^*$ sind **alle** Grundzustände unversehrt, bei $r^*$ gibt es unversehrte und gebrochene zugleich, darunter **keinen** unversehrten (für $r^* > 0$; ist das Maximum null oder negativ, setzt die Demo $r^* = 0$, und es gibt kein „darunter“). Die Demo zählt $x_1(p)$ über alle $2^{\\text{Qubits}}$ Zustände (höchstens 22 Qubits). Die Tests prüfen den Satz an Handbeispielen, kleinen Instanzen und erzeugten Zufallsinstanzen; beim Erzeugen der Messdatei wird er an allen Karteninstanzen bei $r^* \\pm 0{,}02$ geprüft.")
     st.markdown("**Dekodieren.** Mehrheitsentscheid je Kette, Gleichstand zählt als $+1$. Der dekodierte Zustand kann ein logisches Optimum sein, obwohl eine Kette gebrochen ist; deshalb ist das Verdikt je Punkt $r$ zu lesen.")
-    st.markdown("**Ocean-Voreinstellung** (Stufe S, nach der Dokumentation, nicht am Original geprüft): $1{,}414 \\cdot \\text{RMS}(J) \\cdot \\sqrt{\\bar d}$, in Einheiten von $\\max|J|$, mit mittlerem Grad $\\bar d$.")
+    st.markdown("**Ocean-Voreinstellung** (nach dem Quelltext von `dwave-system`, Funktion `uniform_torque_compensation`): $1{,}414 \\cdot \\text{RMS}(J) \\cdot \\sqrt{\\bar d}$, in Einheiten von $\\max|J|$, mit mittlerem Grad $\\bar d$.")
     st.markdown(
-        "**Literatur.** Choi (2008, 2011): Minor-Embedding in adiabatic quantum computation, Teil I und II (Stufe K; vor Veröffentlichung am Original prüfen). "
-        "Klymko, Sullivan, Humble (2014) zur Clique-Konstruktion auf Chimera (Stufe S; vor Veröffentlichung am Original prüfen). Weitere Quellen im Reiter 4."
+        "**Literatur.** Choi: Minor-embedding in adiabatic quantum computation, Teil I (2008) und II (2011, mit der Dreieckskonstruktion TRIAD). "
+        "Klymko, Sullivan, Humble (arXiv:1210.8395, 2012) zur Einbettung in Chimera-artige Gitter mit ausgefallenen Qubits; Boothby, King, Roy (arXiv:1507.04774, 2015) zu Cliquen auf Chimera. Weitere Quellen im Reiter 4."
     )
 
 st.markdown("---")

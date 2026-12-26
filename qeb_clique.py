@@ -2,7 +2,7 @@
 
 Minor-Einbettung: je logischem Knoten eine Kette (zusammenhängende Qubitmenge), Ketten disjunkt, je logischer Kante mindestens ein Koppler zwischen den Ketten.
 Zähleinheit überall: Qubits = Summe der Kettenlängen; daneben die längste Kette.
-Die Konstruktion ist die bekannte „Dreieck“-Einbettung (Choi 2011; Klymko u. a. 2014; Quelle nicht im Volltext gelesen, vor Veröffentlichung am Original prüfen);
+Die Konstruktion ist die bekannte „Dreieck“-Einbettung mit Ketten der Länge M + 1 (Choi 2011, TRIAD; Boothby, King, Roy, arXiv:1507.04774; vgl. Klymko u. a., arXiv:1210.8395);
 die Zuordnung der Positionen ist hier selbst hergeleitet und wird von zwei Prüfern bestätigt (`verify` hier, `qeb_chimera.verify2`).
 """
 from __future__ import annotations
